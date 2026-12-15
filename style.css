@@ -1,0 +1,336 @@
+/* ============== FONTS ============== */
+
+@font-face {
+    font-family: "to-japan";
+    src: url(/assets/fnt/tojapan/To_Japan.ttf);
+}
+
+@font-face {
+    font-family: "to-japan_i";
+    src: url(/assets/fnt/tojapan/To_Japan_Italic.ttf);
+}
+
+@font-face {
+    font-family: "fairy";
+    src: url(/assets/fnt/fairy.otf);
+}
+
+@font-face {
+    font-family: "magica";
+    src: url(/assets/fnt/heart.ttf);
+}
+
+/* ============== ANIMATION ============== */
+
+.lift-hover img,
+.lift-hover a {
+    transition: 0.3s ease-in-out;
+    position: relative;
+    top: 0;
+}
+
+.lift-hover a:hover,
+.lift-hover img:hover {
+    top: -5px;
+}
+
+.rotate-hover img,
+.zoom-hover img {
+    transition: transform 0.3s;
+}
+
+.rotate-hover img:hover {
+    transform: rotate(5deg);
+}
+
+.zoom-hover img:hover {
+    transform: scale(1.1);
+}
+
+@keyframes scrollbg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 100vh 100vh;
+    }
+}
+
+/* -@- Button Press */
+@keyframes button-press {
+    0% {
+        transform: rotate(-15deg) scale(0.5);
+    }
+    100% {
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* ============== PALETTES ============== */
+
+/*-@- Light palette ---*/
+
+:root {
+    --dk-color: #b52b35;
+    --mid-color: #cc3942;
+    --lt-color: #e05259;
+    --dkest-color: #64131d;
+    --accent: #ed777b;
+    --shadow: #8f1e2a60;
+    --white: #f5bfc0;
+}
+
+/*-@- Dark palette ---*/
+
+[data-theme="dark"] {
+    --dk-color: #9a3e3e;
+    --mid-color: #7b2222;
+    --lt-color: #3b1414;
+    --dkest-color: #e7c8c8;
+    --accent: #c26666;
+    --shadow: #7b222280;
+    --white: #ffc2c2;
+}
+
+/* ============== BACKGROUND PALETTES ============== */
+
+/*-@- Main background ---*/
+
+[data-theme="dark"] {
+    --background-image: url("/assets/img/deco/Background_Heads_Dark.png");
+}
+
+[data-theme="light"] {
+    --background-image: url("/assets/img/deco/Background_Heads_Light.png");
+}
+
+/*-@- Scroll background ---*/
+
+[data-theme="dark"] {
+    --scroll-background-image: url("/assets/img/deco/Background_Checker.png");
+}
+
+[data-theme="light"] {
+    --scroll-background-image: url("/assets/img/deco/Background_Checker_light.png");
+}
+
+/* ============== STYLES ============== */
+
+/*-@- Box styling ---*/
+
+.box-style {
+    border: 3px ridge var(--dk-color);
+    box-shadow: 0 2px 6px var(--shadow);
+    background-color: var(--lt-color);
+}
+
+/* ============== ELEMENTS ============== */
+
+/*-@- Body ---*/
+
+body {
+    background-image: var(--background-image);
+    background-repeat: repeat;
+    background-position: top left;
+    image-rendering: pixelated;
+    background-size: 124px;
+    animation: scrollbg 140s linear infinite;
+
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/*-@- Content ---*/
+.centerContent {
+    padding: 20px;
+}
+
+.sidepagecontent {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 2px;
+}
+
+.content-header {
+    padding: 5px;
+}
+
+.insideContent {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/*-@- Sidebar ---*/
+
+#sidebar {
+    flex: 0 0 180px;
+    height: 100vh;
+    overflow: hidden;
+
+    transition: flex-basis 0.3s cubic-bezier(0, 0.55, 0.45, 1);
+}
+
+#sidebar:hover {
+    flex-basis: 350px;
+}
+
+#sidebarview {
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.navigation-button {
+    margin: 0;
+    padding: 2px 4px;
+    height: 25px;
+    background: linear-gradient(
+        90deg,
+        var(--mid-color) 0%,
+        var(--lt-color) 100%
+    );
+    border-top: 1px solid var(--white);
+    border-left: 1px solid var(--white);
+    border-right: 1px solid var(--white);
+    border-bottom: 2px solid var(--dk-color);
+    font-family: "magica";
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    object-fit: contain;
+}
+
+.side_scroll {
+    background-image: var(--scroll-background-image);
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: auto;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    animation: scrollbg 60s linear infinite;
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.adurite {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+}
+
+/* ============== DECORATION ============== */
+
+/*-@- Hover effects ---*/
+
+.rotate-hover,
+.zoom-hover .adurite {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.zoom-hover:hover {
+    transform: scale(1.1);
+}
+
+.rotate-hover:hover {
+    transform: rotate(-7deg);
+}
+
+/* Combined hover */
+
+.zoom-hover.rotate-hover:hover {
+    transform: rotate(-7deg) scale(1.05);
+}
+
+/* Specifically for the little cutie */
+.adurite {
+    transition: transform 0.4s cubic-bezier(0.125, 1.79, 0.32, 1.275);
+}
+
+.adurite.clicked {
+    animation: button-press 1s cubic-bezier(0.125, 1.79, 0.32, 1.275);
+}
+
+/* ============== FLEX ============== */
+
+#centerflex {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* ============== TEXT ============== */
+
+/*-@- Font setups ---*/
+
+.paragraph-text-style {
+    font-weight: 200;
+    font-family: "fairy";
+    color: var(--white);
+}
+
+/*-@- Text formatting ---*/
+
+a {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 85%;
+    text-decoration: underline;
+
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: var(--white);
+    text-shadow: 0 0 3px var(--white);
+    text-decoration: none;
+    transform: translateX(5px);
+}
+
+p {
+    margin: 10px;
+    line-height: 1.2;
+    font-size: 75%;
+}
+
+#navlabel {
+    font-size: 80%;
+    font-weight: 2400;
+    transition: all 0.2s ease;
+}
+
+hr {
+    height: 2px;
+    background-color: var(--dk-color);
+    border: none;
+    margin: 10px 0;
+}
+
+.header-style {
+    color: var(--white);
+    font-family: "to-japan";
+    font-weight: 700;
+    font-size: 125%;
+
+    transition: all 0.2s ease;
+    padding: 5px;
+}
