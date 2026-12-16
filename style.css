@@ -146,7 +146,7 @@ body {
 
 /*-@- Content ---*/
 .centerContent {
-    padding: 20px;
+    padding: 10px;
 }
 
 .sidepagecontent {
@@ -158,13 +158,22 @@ body {
 }
 
 .content-header {
-    padding: 5px;
+    padding: 2px;
 }
 
 .insideContent {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.insideContent > * {
+    margin: 0px;
+    box-sizing: border-box;
 }
 
 /*-@- Sidebar ---*/
@@ -286,6 +295,23 @@ body {
     font-weight: 200;
     font-family: "fairy";
     color: var(--white);
+
+    -webkit-text-stroke: 0.3px var(--lt-color);
+    text-shadow:
+        1px 1px 0 var(--lt-color),
+        -1px -1px 0 var(--lt-color),
+        1px -1px 0 var(--lt-color),
+        -1px 1px 0 var(--lt-color),
+        0 0 3px var(--lt-color);
+}
+
+a.magica {
+    font-family: "magica", sans-serif !important;
+    font-weight: normal;
+}
+
+a.errback {
+    font-size: 200%;
 }
 
 /*-@- Text formatting ---*/
@@ -325,12 +351,28 @@ hr {
     margin: 10px 0;
 }
 
+.center-text {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
 .header-style {
-    color: var(--white);
     font-family: "to-japan";
     font-weight: 700;
     font-size: 125%;
 
     transition: all 0.2s ease;
     padding: 5px;
+
+    color: var(--white);
+
+    -webkit-text-stroke: 0.3px var(--shadow);
+    text-shadow:
+        1px 1px 0 var(--shadow),
+        -1px -1px 0 var(--shadow),
+        1px -1px 0 var(--shadow),
+        -1px 1px 0 var(--shadow),
+        0 0 3px var(--shadow);
 }
