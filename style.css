@@ -20,52 +20,6 @@
     src: url(/assets/fnt/heart.ttf);
 }
 
-/* ============== ANIMATION ============== */
-
-.lift-hover img,
-.lift-hover a {
-    transition: 0.3s ease-in-out;
-    position: relative;
-    top: 0;
-}
-
-.lift-hover a:hover,
-.lift-hover img:hover {
-    top: -5px;
-}
-
-.rotate-hover img,
-.zoom-hover img {
-    transition: transform 0.3s;
-}
-
-.rotate-hover img:hover {
-    transform: rotate(5deg);
-}
-
-.zoom-hover img:hover {
-    transform: scale(1.1);
-}
-
-@keyframes scrollbg {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 100vh 100vh;
-    }
-}
-
-/* -@- Button Press */
-@keyframes button-press {
-    0% {
-        transform: rotate(-15deg) scale(0.5);
-    }
-    100% {
-        transform: rotate(0) scale(1);
-    }
-}
-
 /* ============== PALETTES ============== */
 
 /*-@- Light palette ---*/
@@ -114,6 +68,28 @@
     --scroll-background-image: url("/assets/img/deco/Background_Checker_light.png");
 }
 
+/* ============== ANIMATION ============== */
+
+@keyframes scrollbg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 100vh 100vh;
+    }
+}
+
+/* -@- Button Press */
+
+@keyframes button-press {
+    0% {
+        transform: rotate(-15deg) scale(0.5);
+    }
+    100% {
+        transform: rotate(0) scale(1);
+    }
+}
+
 /* ============== STYLES ============== */
 
 /*-@- Box styling ---*/
@@ -132,8 +108,8 @@ body {
     background-image: var(--background-image);
     background-repeat: repeat;
     background-position: top left;
-    image-rendering: pixelated;
     background-size: 124px;
+    image-rendering: pixelated;
     animation: scrollbg 140s linear infinite;
 
     display: flex;
@@ -145,6 +121,7 @@ body {
 }
 
 /*-@- Content ---*/
+
 .centerContent {
     padding: 10px;
 }
@@ -195,84 +172,126 @@ body {
     box-sizing: border-box;
 }
 
+.sub-section {
+    padding: 3px 8px;
+    background-color: var(--mid-color);
+    border-bottom: 2px solid var(--dk-color);
+    border-top: 1px solid var(--dkest-color);
+
+    height: 32px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+}
+
+[data-theme="dark"] .sub-section {
+    border-bottom: 2px solid var(--lt-color);
+    border-top: 1px solid var(--dk-color);
+}
+
 .navigation-button {
     margin: 0;
     padding: 2px 4px;
     height: 25px;
+
     background: linear-gradient(
         90deg,
         var(--mid-color) 0%,
         var(--lt-color) 100%
     );
+
     border-top: 1px solid var(--white);
     border-left: 1px solid var(--white);
     border-right: 1px solid var(--white);
     border-bottom: 2px solid var(--dk-color);
+
     font-family: "magica";
-    font-size: 1.5rem;
+    font-size: 1rem;
     font-weight: 700;
     text-align: left;
-    color: var(--white);
+    color: var(--dkest-color);
+
     display: flex;
     align-items: center;
     gap: 6px;
+
     cursor: pointer;
     transition: all 0.2s ease;
-    object-fit: contain;
 }
 
-.side_scroll {
+.navigation-button:hover {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--lt-color) 100%);
+    text-indent: 10px;
+}
+
+[data-theme="dark"] .navigation-button {
+    border-top: 1px solid var(--dk-color);
+    border-left: 1px solid var(--dk-color);
+    border-right: 1px solid var(--dk-color);
+    border-bottom: 2px solid var(--lt-color);
+
+    background: linear-gradient(
+        90deg,
+        var(--lt-color) 0%,
+        var(--mid-color) 100%
+    );
+}
+
+[data-theme="dark"] .navigation-button:hover {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--mid-color) 100%);
+}
+
+.side-scroll {
     background-image: var(--scroll-background-image);
     background-repeat: repeat;
     background-position: top left;
     background-size: auto;
+
     height: calc(100vh - 80px);
+    padding: 0px;
     overflow-y: auto;
+
     animation: scrollbg 60s linear infinite;
-    padding: 5px;
 
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 0px;
 }
 
 .adurite {
     width: 175px;
     height: 175px;
     object-fit: cover;
-}
 
-/* ============== DECORATION ============== */
-
-/*-@- Hover effects ---*/
-
-.rotate-hover,
-.zoom-hover .adurite {
-    display: inline-block;
-    transition: transform 0.3s ease;
-}
-
-.zoom-hover:hover {
-    transform: scale(1.1);
-}
-
-.rotate-hover:hover {
-    transform: rotate(-7deg);
-}
-
-/* Combined hover */
-
-.zoom-hover.rotate-hover:hover {
-    transform: rotate(-7deg) scale(1.05);
-}
-
-/* Specifically for the little cutie */
-.adurite {
     transition: transform 0.4s cubic-bezier(0.125, 1.79, 0.32, 1.275);
 }
 
 .adurite.clicked {
     animation: button-press 1s cubic-bezier(0.125, 1.79, 0.32, 1.275);
+}
+
+.section-title {
+    display: inline-block;
+    color: var(--dkest-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: "fairy";
+    text-shadow:
+        -1px -1px 0 var(--white),
+        1px -1px 0 var(--white),
+        -1px 1px 0 var(--white),
+        1px 1px 0 var(--white);
+    letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .section-title {
+    color: var(--dkest-color);
+    text-shadow:
+        -1px -1px 0 var(--lt-color),
+        1px -1px 0 var(--lt-color),
+        -1px 1px 0 var(--lt-color),
+        1px 1px 0 var(--lt-color);
 }
 
 /* ============== FLEX ============== */
@@ -319,7 +338,7 @@ a.errback {
 a {
     color: var(--white);
     font-weight: 700;
-    font-size: 85%;
+    font-size: 100%;
     text-decoration: underline;
 
     transition: all 0.2s ease;
@@ -329,7 +348,6 @@ a:hover {
     color: var(--white);
     text-shadow: 0 0 3px var(--white);
     text-decoration: none;
-    transform: translateX(5px);
 }
 
 p {
@@ -375,4 +393,53 @@ hr {
         1px -1px 0 var(--shadow),
         -1px 1px 0 var(--shadow),
         0 0 3px var(--shadow);
+}
+
+/* ============== DECORATION ============== */
+
+/*-@- Hover effects ---*/
+
+.lift-hover img,
+.lift-hover a {
+    transition: 0.3s ease-in-out;
+    position: relative;
+    top: 0;
+}
+
+.lift-hover a:hover,
+.lift-hover img:hover {
+    top: -5px;
+}
+
+.rotate-hover,
+.zoom-hover .adurite {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.rotate-hover img,
+.zoom-hover img {
+    transition: transform 0.3s;
+}
+
+.rotate-hover img:hover {
+    transform: rotate(5deg);
+}
+
+.zoom-hover img:hover {
+    transform: scale(1.1);
+}
+
+.zoom-hover:hover {
+    transform: scale(1.1);
+}
+
+.rotate-hover:hover {
+    transform: rotate(-7deg);
+}
+
+/* Combined hover */
+
+.zoom-hover.rotate-hover:hover {
+    transform: rotate(-7deg) scale(1.05);
 }
