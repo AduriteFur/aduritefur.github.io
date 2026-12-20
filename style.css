@@ -306,6 +306,12 @@ body {
     box-sizing: border-box;
 }
 
+#img-keep-aspect {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
 /* ============== TEXT ============== */
 
 /*-@- Font setups ---*/
