@@ -3,7 +3,20 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <script src="/bright.js" defer></script>
+        <script src="/scripts/bright.js" defer></script>
+        <script src="/scripts/tooltips.js" defer></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                initTooltips({
+                    selector: "[title]",
+                    tooltipClass: "custom-tooltip",
+                    position: "bottom right",
+                    offset: 15,
+                    animate: true,
+                    allowHTML: false,
+                });
+            });
+        </script>
         <link rel="stylesheet" href="/style.css" />
 
         <link
@@ -25,6 +38,7 @@
                 ></audio>
                 <img
                     src="assets/img/deco/favicon_stroked.png"
+                    title="aww what a cutie!"
                     alt="adurite oc (dragonite)"
                     class="adurite"
                     onclick="

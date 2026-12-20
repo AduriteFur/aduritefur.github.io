@@ -443,3 +443,40 @@ hr {
 .zoom-hover.rotate-hover:hover {
     transform: rotate(-7deg) scale(1.05);
 }
+
+/*-@- Tooltip*/
+.custom-tooltip {
+    padding: 5px 10px 5px 15px;
+    background: linear-gradient(
+        90deg,
+        var(--mid-color) 0%,
+        var(--lt-color) 100%
+    );
+
+    border-top: 1px solid var(--white);
+    border-left: 1px solid var(--white);
+    border-right: 1px solid var(--white);
+    border-bottom: 2px solid var(--dk-color);
+
+    font-family: "magica";
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--dkest-color);
+
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.15s ease,
+        visibility 0.15s ease;
+}
+
+.custom-tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+}
